@@ -18,7 +18,7 @@
         band.dataset.direction = index % 2 === 0 ? 'right' : 'left'
         band.style.top = `${index * bandHeight}px`
         band.style.height = `${bandHeight}px`
-        band.style.backgroundPosition = `0% ${index % 6 * 20}%`
+        band.style.setProperty('--mosaic-y', `${index % 6 * 20}%`)
         return band
       })
       mosaicBackdrop.replaceChildren(...bands)
@@ -27,18 +27,33 @@
     window.addEventListener('resize', renderMosaicBands, { passive: true })
   }
 
-
+  const homepageStill = (project, number) => `images/${project}/homepage/still-${String(number).padStart(2, '0')}.jpg`
   const projectStills = {
-    'fools-gold': Array.from({ length: 10 }, (_, i) => `images/fools-gold/fools-gold-${i + 1}.jpg`),
-    'close-gap': Array.from({ length: 11 }, (_, i) => `images/close-gap/close-gap-${i + 1}.jpg`),
-    homecoming: Array.from({ length: 9 }, (_, i) => `images/homecoming/homecoming-${i + 1}.jpg`),
-    'unforgettable-halloween-night': Array.from({ length: 12 }, (_, i) => `images/unforgettable-halloween-night/halloween-${i + 1}.JPG`),
-    vietnam: [1, 4, 5, 7, 9, 12, 13, 14, 15, 16].map((number) => `images/vietnam/optimized/vietnam-${number}.jpg`),
-    photography: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15].map((number) => {
-      const locations = { 1: 'France', 2: 'France', 3: 'France', 5: 'Guernsey', 6: 'France', 7: 'France', 8: 'South-Africa', 9: 'France', 10: 'France', 11: 'Frace', 12: 'France', 13: 'France', 15: 'France' }
-      return `images/photography/optimized/photography-${number}-${locations[number]}.jpg`
-    }),
-    videography: [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 19, 20, 21].map((number) => `images/videography/optimized/videography-${number}.jpg`),
+    'fools-gold': Array.from({ length: 10 }, (_, i) => homepageStill('fools-gold', i + 1)),
+    'close-gap': Array.from({ length: 11 }, (_, i) => homepageStill('close-gap', i + 1)),
+    homecoming: Array.from({ length: 9 }, (_, i) => homepageStill('homecoming', i + 1)),
+    'unforgettable-halloween-night': Array.from({ length: 12 }, (_, i) => homepageStill('unforgettable-halloween-night', i + 1)),
+    vietnam: [1, 4, 5, 7, 9, 12, 13, 14, 15, 16].map((number) => homepageStill('vietnam', number)),
+    photography: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15].map((number) => homepageStill('photography', number)),
+    videography: [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 19, 20, 21].map((number) => homepageStill('videography', number)),
+  }
+  const warmHomepagePreviews = () => {
+    const queue = [...new Set(Object.values(projectStills).flat())]
+    let next = 0
+    let active = 0
+    const loadNext = () => {
+      while (active < 3 && next < queue.length) {
+        const image = new Image()
+        active += 1
+        image.onload = image.onerror = () => { active -= 1; loadNext() }
+        image.src = queue[next++]
+      }
+    }
+    loadNext()
+  }
+  if (Object.keys(projectStills).length && document.querySelector('.project-image-frame[data-project]')) {
+    if (document.readyState === 'complete') window.setTimeout(warmHomepagePreviews, 350)
+    else window.addEventListener('load', () => window.setTimeout(warmHomepagePreviews, 350), { once: true })
   }
   const homepagePaletteIndices = {
     vietnam: [1, 4, 5, 7, 9, 12, 13, 14, 15, 16],
