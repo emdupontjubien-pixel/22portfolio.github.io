@@ -247,9 +247,17 @@
     if (front.complete && front.naturalWidth) setFrameAspect(front)
     else front.addEventListener('load', () => setFrameAspect(front), { once: true })
 
-    const showStill = (index, slideDirection = null) => {
+    const resetMobileSwipeStyles = () => {
+      images.forEach((image) => {
+        image.classList.remove('mobile-swipe-preview')
+        image.style.removeProperty('transform')
+        image.style.removeProperty('transition')
+      })
+      frame.removeAttribute('data-mobile-swiping')
+    }
+    const showStill = (index) => {
       current = (index + stills.length) % stills.length
-      images.forEach((image) => image.classList.remove('mobile-slide-in-next', 'mobile-slide-in-previous'))
+      resetMobileSwipeStyles()
       const requestedIndex = current
       const requestedSource = stills[requestedIndex]
       const target = showingFront ? back : front
@@ -260,9 +268,6 @@
         finished = true
         target.onload = null
         target.classList.add('is-visible')
-        if (slideDirection && window.matchMedia('(max-width: 600px)').matches) {
-          target.classList.add(slideDirection === 'next' ? 'mobile-slide-in-next' : 'mobile-slide-in-previous')
-        }
         visible.classList.remove('is-visible')
         showingFront = !showingFront
         setFrameAspect(target)
@@ -278,28 +283,82 @@
 
     showPalette(project, 1)
     frame.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch') return
+      if (event.pointerType === 'touch') {
+        if (!touchStart || !window.matchMedia('(max-width: 600px)').matches) return
+        const deltaX = event.clientX - touchStart.x
+        const deltaY = event.clientY - touchStart.y
+        if (Math.abs(deltaX) < 8 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.15) return
+        const direction = deltaX < 0 ? 'next' : 'previous'
+        touchStart.direction = direction
+        touchStart.deltaX = deltaX
+        const width = frame.clientWidth
+        const target = showingFront ? back : front
+        const visible = showingFront ? front : back
+        const nextIndex = (current + (direction === 'next' ? 1 : -1) + stills.length) % stills.length
+        const nextSource = stills[nextIndex]
+        if (target.getAttribute('src') !== nextSource) target.src = nextSource
+        target.classList.add('mobile-swipe-preview')
+        target.style.transition = 'none'
+        visible.style.transition = 'none'
+        visible.style.transform = `translate3d(${deltaX}px, 0, 0)`
+        target.style.transform = `translate3d(${direction === 'next' ? width + deltaX : -width + deltaX}px, 0, 0)`
+        frame.dataset.mobileSwiping = direction
+        return
+      }
       const bounds = frame.getBoundingClientRect()
       const section = Math.min(stills.length - 1, Math.floor(((event.clientX - bounds.left) / bounds.width) * stills.length))
       if (section !== current) showStill(section)
     })
     frame.addEventListener('pointerdown', (event) => {
       if (!window.matchMedia('(max-width: 600px)').matches || event.pointerType !== 'touch') return
-      touchStart = { x: event.clientX, y: event.clientY }
+      resetMobileSwipeStyles()
+      touchStart = { x: event.clientX, y: event.clientY, deltaX: 0, direction: null }
       if (frame.setPointerCapture) frame.setPointerCapture(event.pointerId)
     }, { passive: true })
     frame.addEventListener('pointerup', (event) => {
       if (!window.matchMedia('(max-width: 600px)').matches || event.pointerType !== 'touch' || !touchStart) return
       const deltaX = event.clientX - touchStart.x
       const deltaY = event.clientY - touchStart.y
+      const swipe = touchStart
       touchStart = null
-      if (Math.abs(deltaX) < 36 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) return
+      if (Math.abs(deltaX) < 8 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.15) {
+        resetMobileSwipeStyles()
+        return
+      }
+      swipe.deltaX = deltaX
+      swipe.direction = deltaX < 0 ? 'next' : 'previous'
+      const width = frame.clientWidth
+      const target = showingFront ? back : front
+      const visible = showingFront ? front : back
+      const nextIndex = (current + (swipe.direction === 'next' ? 1 : -1) + stills.length) % stills.length
+      const nextSource = stills[nextIndex]
+      if (target.getAttribute('src') !== nextSource) target.src = nextSource
+      target.classList.add('mobile-swipe-preview')
+      visible.style.transition = 'none'
+      target.style.transition = 'none'
+      visible.style.transform = `translate3d(${deltaX}px, 0, 0)`
+      target.style.transform = `translate3d(${swipe.direction === 'next' ? width + deltaX : -width + deltaX}px, 0, 0)`
       suppressTouchClick = true
       window.setTimeout(() => { suppressTouchClick = false }, 450)
-      const isNext = deltaX < 0
-      showStill(current + (isNext ? 1 : -1), isNext ? 'next' : 'previous')
+      const commit = Math.abs(swipe.deltaX) >= Math.max(48, width * 0.18)
+      target.style.transition = 'transform 180ms cubic-bezier(.2, .7, .2, 1)'
+      visible.style.transition = 'transform 180ms cubic-bezier(.2, .7, .2, 1)'
+      if (commit) {
+        target.style.transform = 'translate3d(0, 0, 0)'
+        visible.style.transform = `translate3d(${swipe.direction === 'next' ? -width : width}px, 0, 0)`
+      } else {
+        target.style.transform = `translate3d(${swipe.direction === 'next' ? width : -width}px, 0, 0)`
+        visible.style.transform = 'translate3d(0, 0, 0)'
+      }
+      window.setTimeout(() => {
+        resetMobileSwipeStyles()
+        if (commit) showStill(current + (swipe.direction === 'next' ? 1 : -1))
+      }, 190)
     }, { passive: true })
-    frame.addEventListener('pointercancel', () => { touchStart = null }, { passive: true })
+    frame.addEventListener('pointercancel', () => {
+      touchStart = null
+      resetMobileSwipeStyles()
+    }, { passive: true })
     frame.addEventListener('click', (event) => {
       if (!suppressTouchClick) return
       event.preventDefault()
