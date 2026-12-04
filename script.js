@@ -6,8 +6,10 @@
     let lastHeight = 0
     const renderMosaicBands = () => {
       const width = window.innerWidth
-      const height = window.innerHeight
-      if (width === lastWidth && height === lastHeight) return
+      const mobile = window.matchMedia('(max-width: 600px)').matches
+      const screenHeight = window.screen?.height || 0
+      const height = mobile ? Math.max(window.innerHeight, screenHeight) : window.innerHeight
+      if (width === lastWidth && (mobile || height === lastHeight)) return
       lastWidth = width
       lastHeight = height
       const bandHeight = width / 16
@@ -217,6 +219,8 @@
     const front = images[0]
     const back = images[1]
     let showingFront = true
+    let touchStart = null
+    let suppressTouchClick = false
     const counter = frame.querySelector('.image-index')
     const track = document.createElement('div')
     track.className = 'still-track'
@@ -275,6 +279,28 @@
       const section = Math.min(stills.length - 1, Math.floor(((event.clientX - bounds.left) / bounds.width) * stills.length))
       if (section !== current) showStill(section)
     })
+    frame.addEventListener('pointerdown', (event) => {
+      if (!window.matchMedia('(max-width: 600px)').matches || event.pointerType !== 'touch') return
+      touchStart = { x: event.clientX, y: event.clientY }
+      if (frame.setPointerCapture) frame.setPointerCapture(event.pointerId)
+    }, { passive: true })
+    frame.addEventListener('pointerup', (event) => {
+      if (!window.matchMedia('(max-width: 600px)').matches || event.pointerType !== 'touch' || !touchStart) return
+      const deltaX = event.clientX - touchStart.x
+      const deltaY = event.clientY - touchStart.y
+      touchStart = null
+      if (Math.abs(deltaX) < 36 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) return
+      suppressTouchClick = true
+      window.setTimeout(() => { suppressTouchClick = false }, 450)
+      showStill(current + (deltaX < 0 ? 1 : -1))
+    }, { passive: true })
+    frame.addEventListener('pointercancel', () => { touchStart = null }, { passive: true })
+    frame.addEventListener('click', (event) => {
+      if (!suppressTouchClick) return
+      event.preventDefault()
+      event.stopPropagation()
+      suppressTouchClick = false
+    }, true)
     frame.addEventListener('focusin', () => showStill(current + 1))
     frame.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowRight') { event.preventDefault(); showStill(current + 1) }

@@ -284,7 +284,8 @@ h1, h2, p { margin-top: 0; }
 
 @media (max-width: 600px) {
   .mosaic-band[data-direction='right'],
-  .mosaic-band[data-direction='left'] { animation-duration: 24s; }
+  .mosaic-band[data-direction='left'] { animation-duration: 14s; }
+  .project-row-live .project-image-frame { touch-action: pan-y; }
   .site-header {
     display: flex;
     flex-direction: row;
@@ -436,4 +437,19 @@ h1, h2, p { margin-top: 0; }
   .about-mosaic { width: min(38%, 140px); }
   .about-copy h1 { font-size: clamp(24px, 7vw, 30px); }
   .site-footer { margin: 48px 5vw 0; }
+}
+
+@media (max-width: 600px) {
+  .site-header .mobile-menu-projects { padding-bottom: 8px; border-bottom: 1px solid rgb(255 255 255 / 14%); }
+  .site-header .mobile-menu-projects > a { font-weight: 600; }
+  .site-header .mobile-menu-subnav { display: grid; gap: 0; margin: 3px 0 0 9px; padding-left: 12px; border-left: 1px solid rgb(255 255 255 / 22%); }
+  .site-header .mobile-menu-subnav a { padding: 7px 10px; color: #d1cec8; font-size: 12px; }
+  .site-header .mobile-menu-panel > a { margin-top: 4px; }
+  .site-header .mobile-menu-panel > a[href$="about.html"] { margin-top: 8px; border-top: 1px solid rgb(255 255 255 / 14%); }
+  .site-header .mobile-menu-panel > a.social-nav-link { margin-top: 0; border-top: 0; padding-top: 7px; }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  body .mosaic-backdrop .mosaic-band[data-direction='right'] { animation: mosaic-shift-right 14s linear infinite !important; }
+  body .mosaic-backdrop .mosaic-band[data-direction='left'] { animation: mosaic-shift-left 14s linear infinite !important; }
 }
