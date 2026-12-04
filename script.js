@@ -314,6 +314,15 @@
     const layoutVietnamGallery = () => {
       cancelAnimationFrame(layoutRequest)
       layoutRequest = requestAnimationFrame(() => {
+        if (window.matchMedia('(max-width: 600px)').matches) {
+          vietnamGallery.classList.remove('is-masonry')
+          items.forEach((item) => {
+            item.style.gridColumn = '1 / -1'
+            item.style.gridRowEnd = 'auto'
+            item.style.removeProperty('--vietnam-stagger')
+          })
+          return
+        }
         const compact = window.matchMedia('(max-width: 760px)').matches
         const columns = compact ? 6 : 12
         const rowHeight = 1
@@ -387,6 +396,14 @@
     const layoutPhotographyGallery = () => {
       cancelAnimationFrame(layoutRequest)
       layoutRequest = requestAnimationFrame(() => {
+        if (window.matchMedia('(max-width: 600px)').matches) {
+          photographyGallery.classList.remove('is-masonry')
+          items.forEach((item) => {
+            item.style.gridColumn = '1 / -1'
+            item.style.gridRowEnd = 'auto'
+          })
+          return
+        }
         const compact = window.matchMedia('(max-width: 760px)').matches
         const columns = compact ? 6 : 12
         photographyGallery.classList.add('is-masonry')
@@ -457,6 +474,14 @@
     const layoutVideographyGallery = () => {
       cancelAnimationFrame(layoutRequest)
       layoutRequest = requestAnimationFrame(() => {
+        if (window.matchMedia('(max-width: 600px)').matches) {
+          videographyGallery.classList.remove('is-masonry')
+          items.forEach((item) => {
+            item.style.gridColumn = '1 / -1'
+            item.style.gridRowEnd = 'auto'
+          })
+          return
+        }
         const compact = window.matchMedia('(max-width: 760px)').matches
         const columns = compact ? 6 : 12
         const desktopGroups = [3, 2, 3, 2, 3, 2, 3, 3]

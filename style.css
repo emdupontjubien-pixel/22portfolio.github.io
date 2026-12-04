@@ -277,3 +277,159 @@ h1, h2, p { margin-top: 0; }
   .role-nav { order: 1; }
   .site-header > .main-nav { order: 2; justify-content: space-between; gap: 8px; }
 }
+
+.mobile-menu { display: none; }
+
+@media (max-width: 600px) {
+  .site-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+    padding: 7px 5vw;
+  }
+  .site-header .header-left { display: block; min-width: 0; }
+  .site-header .wordmark { display: block; align-self: auto; order: initial; font-size: 13px; }
+  .site-header .role-nav,
+  .site-header > .main-nav { display: none; }
+  .mobile-menu { display: block; position: relative; z-index: 20; margin-left: auto; }
+  .mobile-menu > summary {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .mobile-menu > summary::-webkit-details-marker { display: none; }
+  .mobile-menu > summary span { display: block; width: 24px; height: 2px; border-radius: 2px; background: #fff; transition: transform .2s ease, opacity .2s ease; }
+  .mobile-menu[open] > summary span:first-child { transform: translateY(7px) rotate(45deg); }
+  .mobile-menu[open] > summary span:nth-child(2) { opacity: 0; }
+  .mobile-menu[open] > summary span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .site-header .mobile-menu-panel {
+    position: absolute;
+    top: calc(100% + 7px);
+    right: 0;
+    display: grid;
+    min-width: 220px;
+    gap: 1px;
+    padding: 9px;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 6px;
+    background: rgb(10 10 10 / 94%);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 55%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .site-header .mobile-menu-panel a { display: block; padding: 9px 10px; font-size: 13px; line-height: 1.3; }
+  .site-header .mobile-menu-panel a + a { border-top: 1px solid rgb(255 255 255 / 9%); }
+  .site-header .mobile-menu-panel .social-nav-link { color: #91caff; }
+
+  .home-main { padding: 42px 5vw 28px; }
+  .home-main .page-heading { margin-bottom: 34px; }
+  .home-main .page-heading .portfolio-title { font-size: clamp(60px, 15vw, 76px); }
+  .project-list { gap: 40px; }
+  .project-row,
+  .project-row:nth-child(even) { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+  .project-row .project-image-link,
+  .project-row:nth-child(even) .project-image-link { grid-column: 1; grid-row: 1; width: 100%; }
+  .project-row > .placeholder-frame { grid-column: 1; grid-row: 1; width: 100%; }
+  .project-row .project-meta,
+  .project-row:nth-child(even) .project-meta {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1.55fr) repeat(2, minmax(0, .55fr));
+    gap: 7px;
+    padding: 9px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .project-meta dt { margin-bottom: 3px; font-size: 8px; letter-spacing: .06em; }
+  .project-meta dd { font-size: 9px; line-height: 1.35; overflow-wrap: anywhere; }
+  .project-row .project-copy,
+  .project-row:nth-child(even) .project-copy { grid-column: 1; grid-row: 3; padding: 11px 0 0; }
+  .project-heading-line { align-items: flex-start; gap: 9px; }
+  .project-number { padding-top: 7px; font-size: 9px; }
+  .project-copy h2 { font-size: clamp(33px, 9vw, 42px); line-height: 1.02; }
+  .project-description { margin: 7px 0 0 27px; font-size: 12px; line-height: 1.5; }
+  .project-copy .palette { width: 88px; aspect-ratio: 6 / 4; gap: 1px; margin: 9px 0 0 27px; padding: 1px; border-width: 2px; }
+  .palette-loading { font-size: 8px; }
+  .text-link { margin: 12px 0 0 27px; font-size: 10px; }
+  .status { margin: 12px 0 0 27px; }
+
+  .detail-main { padding: 0 5vw; }
+  .detail-title-area { padding-top: 27px; padding-bottom: 24px; }
+  .detail-title-area::after { bottom: 21px; width: 74%; }
+  .back-link { margin-bottom: 34px; }
+  .detail-intro { grid-template-columns: minmax(0, 1fr); gap: 13px; padding-bottom: 20px; }
+  .detail-primary h1 { margin-bottom: 14px; }
+  .detail-description { font-size: 12px; line-height: 1.65; }
+  .detail-side { margin-top: 0; }
+  .detail-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; width: 100%; }
+  .detail-meta > div:first-child { grid-column: 1 / -1; }
+  .detail-meta dt { margin-bottom: 2px; font-size: 9px; }
+  .detail-meta dd { font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+  .detail-watch { font-size: 12px; }
+  .still-gallery { padding: 0 5vw; gap: 0; }
+  .still-item { margin-bottom: 34px; }
+  .still-caption,
+  .vietnam-item .still-caption,
+  .photography-item .still-caption,
+  .videography-item .still-caption { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; padding-top: 9px; }
+  .still-info,
+  .vietnam-item .still-info,
+  .photography-item .still-info,
+  .videography-item .still-info { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; gap: 3px 6px; white-space: normal; }
+  .still-count { font-size: 10px; }
+  .still-resolution,
+  .photography-item .still-resolution,
+  .videography-item .still-resolution { font-size: 9px; }
+  .still-palette,
+  .vietnam-item .still-palette,
+  .photography-item .still-palette,
+  .videography-item .still-palette { flex: 0 0 auto; width: min(30vw, 110px); height: 11px; aspect-ratio: auto; gap: 1px; }
+  .still-palette-swatch,
+  .vietnam-item .still-palette-swatch,
+  .photography-item .still-palette-swatch,
+  .videography-item .still-palette-swatch { height: 11px; aspect-ratio: auto; }
+  .vietnam-gallery,
+  .photography-gallery,
+  .videography-gallery,
+  .vietnam-gallery.is-masonry,
+  .photography-gallery.is-masonry,
+  .videography-gallery.is-masonry {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 25px;
+    width: 100%;
+    padding: 0 5vw;
+  }
+  .vietnam-item,
+  .photography-item,
+  .videography-item { grid-column: 1 / -1; grid-row-end: auto; width: 100%; transform: none; }
+  .vietnam-item .still-button,
+  .photography-item .still-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: min(58vh, 470px);
+    height: min(58svh, 470px);
+    background: #111;
+  }
+  .vietnam-item .still-button img,
+  .photography-item .still-button img { width: 100%; height: 100%; object-fit: contain; }
+  .videography-item .still-button { width: 100%; aspect-ratio: 16 / 9; background: #111; }
+  .videography-item .still-button img { width: 100%; height: 100%; object-fit: contain; }
+  .vietnam-item .still-location,
+  .photography-item .still-location { font-size: 9px; }
+  .about-main { padding: 38px 5vw 32px; }
+  .about-layout { gap: 28px; }
+  .about-mosaic { width: min(38%, 140px); }
+  .about-copy h1 { font-size: clamp(24px, 7vw, 30px); }
+  .site-footer { margin: 48px 5vw 0; }
+}
