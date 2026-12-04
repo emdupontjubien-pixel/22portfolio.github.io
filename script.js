@@ -247,8 +247,9 @@
     if (front.complete && front.naturalWidth) setFrameAspect(front)
     else front.addEventListener('load', () => setFrameAspect(front), { once: true })
 
-    const showStill = (index) => {
+    const showStill = (index, slideDirection = null) => {
       current = (index + stills.length) % stills.length
+      images.forEach((image) => image.classList.remove('mobile-slide-in-next', 'mobile-slide-in-previous'))
       const requestedIndex = current
       const requestedSource = stills[requestedIndex]
       const target = showingFront ? back : front
@@ -259,6 +260,9 @@
         finished = true
         target.onload = null
         target.classList.add('is-visible')
+        if (slideDirection && window.matchMedia('(max-width: 600px)').matches) {
+          target.classList.add(slideDirection === 'next' ? 'mobile-slide-in-next' : 'mobile-slide-in-previous')
+        }
         visible.classList.remove('is-visible')
         showingFront = !showingFront
         setFrameAspect(target)
@@ -292,7 +296,8 @@
       if (Math.abs(deltaX) < 36 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) return
       suppressTouchClick = true
       window.setTimeout(() => { suppressTouchClick = false }, 450)
-      showStill(current + (deltaX < 0 ? 1 : -1))
+      const isNext = deltaX < 0
+      showStill(current + (isNext ? 1 : -1), isNext ? 'next' : 'previous')
     }, { passive: true })
     frame.addEventListener('pointercancel', () => { touchStart = null }, { passive: true })
     frame.addEventListener('click', (event) => {
