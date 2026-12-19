@@ -32,6 +32,7 @@
   const homepageStill = (project, number) => `images/${project}/homepage/still-${String(number).padStart(2, '0')}.jpg`
   const projectStills = {
     'fools-gold': Array.from({ length: 10 }, (_, i) => homepageStill('fools-gold', i + 1)),
+    'glitter-baby': Array.from({ length: 10 }, (_, i) => homepageStill('glitter-baby', i + 1)),
     'close-gap': Array.from({ length: 11 }, (_, i) => homepageStill('close-gap', i + 1)),
     homecoming: Array.from({ length: 9 }, (_, i) => homepageStill('homecoming', i + 1)),
     'unforgettable-halloween-night': Array.from({ length: 12 }, (_, i) => homepageStill('unforgettable-halloween-night', i + 1)),
@@ -64,6 +65,18 @@
   }
 
   const sampledPalettes = {
+    'glitter-baby': {
+      1: ["#020003", "#966ACA", "#6639A6", "#875BC2", "#8B65C7", "#7748B5", "#572C95", "#A785D8"],
+      2: ["#250426", "#030002", "#1B0118", "#22021B", "#2B0635", "#36083A", "#160109", "#782747"],
+      3: ["#030007", "#260729", "#040016", "#290B37", "#5A35A7", "#170119", "#391648", "#532A97"],
+      4: ["#020002", "#170718", "#261529", "#271B34", "#341A35", "#1E1226", "#1B0C23", "#352947"],
+      5: ["#030004", "#170027", "#D4A7D8", "#D29AD5", "#260138", "#CC78C6", "#741457", "#0C0016"],
+      6: ["#030004", "#B576D9", "#AB64CA", "#190027", "#280038", "#0A0016", "#A86CD3", "#A65BC3"],
+      7: ["#030001", "#170005", "#480956", "#280017", "#170019", "#290037", "#550C58", "#783B48"],
+      8: ["#000004", "#2A1668", "#050017", "#3A2986", "#34227B", "#331D76", "#0A0025", "#2E1C72"],
+      9: ["#040003", "#260C35", "#1C0528", "#23082C", "#371647", "#170119", "#2B123B", "#140009"],
+      10: ["#030001", "#270117", "#180006", "#23000B", "#280127", "#360228", "#190017", "#370337"],
+    },
     'fools-gold': {
     1: ["#55B38F", "#723F21", "#4B2916", "#397E62", "#65D0A9", "#3C291A", "#532012", "#599F7B"],
     2: ["#8EDAB9", "#F1EECF", "#97DBB4", "#65AD86", "#6BAA85", "#D7E4C4", "#4D8868", "#81CBA6"],

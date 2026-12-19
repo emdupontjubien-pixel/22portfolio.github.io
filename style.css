@@ -188,7 +188,7 @@ h1, h2, p { margin-top: 0; }
 .about-portrait { display: flex; align-items: center; justify-content: center; width: 78%; margin: 0 auto; aspect-ratio: 4 / 5; background: #191919; box-shadow: 0 12px 30px rgb(0 0 0 / 58%), 0 3px 9px rgb(0 0 0 / 48%); color: #aaa69e; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 .about-mosaic { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); width: 52%; aspect-ratio: 240 / 162; gap: 2px; margin: 16px auto 0; padding: 1px; overflow: hidden; border: 3px solid #000; background: #000; }
 .about-mosaic i { display: block; min-width: 0; min-height: 0; }
-.about-mosaic i:nth-child(1) { background: #243534; } .about-mosaic i:nth-child(2) { background: #4d6157; } .about-mosaic i:nth-child(3) { background: #8b8976; } .about-mosaic i:nth-child(4) { background: #a77e61; } .about-mosaic i:nth-child(5) { background: #654c43; } .about-mosaic i:nth-child(6) { background: #292a2a; } .about-mosaic i:nth-child(7) { background: #2b3934; } .about-mosaic i:nth-child(8) { background: #435045; } .about-mosaic i:nth-child(9) { background: #85806a; } .about-mosaic i:nth-child(10) { background: #b19a70; } .about-mosaic i:nth-child(11) { background: #73583d; } .about-mosaic i:nth-child(12) { background: #242322; } .about-mosaic i:nth-child(13) { background: #263534; } .about-mosaic i:nth-child(14) { background: #4a5b4c; } .about-mosaic i:nth-child(15) { background: #77715c; } .about-mosaic i:nth-child(16) { background: #a87558; } .about-mosaic i:nth-child(17) { background: #543f35; } .about-mosaic i:nth-child(18) { background: #33302b; } .about-mosaic i:nth-child(19) { background: #1c292d; } .about-mosaic i:nth-child(20) { background: #3c514e; } .about-mosaic i:nth-child(21) { background: #6c7463; } .about-mosaic i:nth-child(22) { background: #a18c67; } .about-mosaic i:nth-child(23) { background: #805e4e; } .about-mosaic i:nth-child(24) { background: #202426; }
+.about-mosaic i:nth-child(1) { background: #730608; } .about-mosaic i:nth-child(2) { background: #160505; } .about-mosaic i:nth-child(3) { background: #e7aeb4; } .about-mosaic i:nth-child(4) { background: #a20840; } .about-mosaic i:nth-child(5) { background: #d25280; } .about-mosaic i:nth-child(6) { background: #df8399; } .about-mosaic i:nth-child(7) { background: #630507; } .about-mosaic i:nth-child(8) { background: #bb6177; } .about-mosaic i:nth-child(9) { background: #af305e; } .about-mosaic i:nth-child(10) { background: #852628; } .about-mosaic i:nth-child(11) { background: #f6f5f4; } .about-mosaic i:nth-child(12) { background: #cb386d; } .about-mosaic i:nth-child(13) { background: #bc094b; } .about-mosaic i:nth-child(14) { background: #b5061a; } .about-mosaic i:nth-child(15) { background: #da718a; } .about-mosaic i:nth-child(16) { background: #d3d1d0; } .about-mosaic i:nth-child(17) { background: #c52962; } .about-mosaic i:nth-child(18) { background: #372626; } .about-mosaic i:nth-child(19) { background: #eab9be; } .about-mosaic i:nth-child(20) { background: #bf2638; } .about-mosaic i:nth-child(21) { background: #9c0516; } .about-mosaic i:nth-child(22) { background: #f5f3f2; } .about-mosaic i:nth-child(23) { background: #190606; } .about-mosaic i:nth-child(24) { background: #c7969b; }
 .about-copy { padding-top: 6px; }
 .about-copy h1 { margin: 0 0 24px; font-family: var(--display); font-style: italic; font-size: clamp(31px, 3vw, 44px); font-weight: 400; line-height: 1.05; letter-spacing: -.025em; white-space: nowrap; }
 .about-bio { max-width: 610px; margin: 0 0 31px; color: #d0cdc6; font-size: 14px; line-height: 1.8; }
@@ -529,4 +529,24 @@ h1, h2, p { margin-top: 0; }
   .detail-page--an-unforgettable-halloween-night .detail-meta > div:nth-child(1) { grid-column: 1; grid-row: 1; }
   .detail-page--an-unforgettable-halloween-night .detail-meta > div:nth-child(3) { grid-column: 2; grid-row: 1; }
   .detail-page--an-unforgettable-halloween-night .detail-meta > div:nth-child(2) { grid-column: 1; grid-row: 2; }
+}
+
+@media (max-width: 600px) {
+  .detail-page--close-gap .detail-meta,
+  .detail-page--glitter-baby .detail-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 7px;
+  }
+  .detail-page--close-gap .detail-meta > div:nth-child(n),
+  .detail-page--glitter-baby .detail-meta > div:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+.about-portrait { display: block; height: auto; aspect-ratio: auto; }
+
+.about-copy .about-mosaic { margin: 24px 0 0; }
+@media (max-width: 600px) {
+  .about-copy .about-mosaic { width: min(38%, 140px); }
 }
